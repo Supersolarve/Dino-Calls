@@ -394,13 +394,14 @@
         .mods-shots { display: none; position: absolute; left: 0; right: 0; top: calc(100% - 4px); padding-top: 12px; z-index: 50; }
         @media (hover: hover) { .mods-preview:hover .mods-shots { display: block; } }
         .mods-preview.open .mods-shots, .mods-preview:has(:focus-visible) .mods-shots { display: block; }
-        .mods-shots-box { display: flex; gap: 10px; padding: 10px; background: #0f1a14; border: 1px solid #4ade80; border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); }
+        .mods-shots-box { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; background: #0f1a14; border: 1px solid #4ade80; border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); }
         .mods-shots-box img { flex: 1 1 0; min-width: 0; width: 100%; height: auto; border: 1px solid #2b4a35; border-radius: 6px; }
         .mods-shots-box img.wide { flex-grow: 1.671; } /* grow by width/height so both pictures share one height */
         .mods-shots-box img.tall { flex-grow: 0.404; }
+        .mods-shots-box img.row { flex-basis: 100%; } /* a line of its own under the others */
         @media (max-width: 768px) {
-            .mods-shots-box { flex-direction: column; align-items: center; max-height: 75vh; overflow-y: auto; }
-            .mods-shots-box img.wide, .mods-shots-box img.tall { flex: none; }
+            .mods-shots-box { flex-flow: column; align-items: center; max-height: 75vh; overflow-y: auto; }
+            .mods-shots-box img.wide, .mods-shots-box img.tall, .mods-shots-box img.row { flex: none; }
             .mods-shots-box img.tall { width: auto; max-width: 100%; max-height: 60vh; }
         }
         .mods-file { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 0; border-top: 1px solid #2b4a35; }
@@ -711,6 +712,7 @@
                         <span class="mods-shots-box">
                             <img class="wide" style="flex-grow: 1.122" src="mods/dualinstall-start.webp" width="562" height="501" loading="lazy" alt="The install screen: where Legacy goes, Start, and I Already Have Legacy" data-i18n-alt="diShotStart">
                             <img class="wide" style="flex-grow: 1.106" src="mods/dualinstall-done.webp" width="562" height="508" loading="lazy" alt="The last screen: Legacy is installed and in your Steam library" data-i18n-alt="diShotDone">
+                            <img class="row" src="mods/dualinstall-steam.webp" width="1080" height="386" loading="lazy" alt="The Isle Legacy in your Steam library, with its own banner and logo" data-i18n-alt="diShotSteam">
                         </span>
                     </span>
                 </span>
@@ -758,7 +760,7 @@
 </div>
 
 <!-- Bump ?v= whenever lang.js changes so browsers and Cloudflare fetch the new copy -->
-<script src="lang.js?v=10"></script>
+<script src="lang.js?v=11"></script>
 <script>
     const dinos = {
         herbs: ["Diablo", "Dryo", "Hypsi", "Kentro", "Maia", "Pachy", "Stego", "Tenno", "Trike"],

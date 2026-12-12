@@ -497,6 +497,9 @@
             .play-mystery-btn { padding: 14px; font-size: 16px; }
         }
     </style>
+    <!-- The page stays hidden until the saved game, language and dark mode are applied, at most 1.5 seconds -->
+    <style>html.starting body { visibility: hidden; }</style>
+    <script>document.documentElement.classList.add('starting'); setTimeout(() => document.documentElement.classList.remove('starting'), 1500);</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
@@ -538,7 +541,7 @@
 <header class="site-header">
     <h1 class="site-title">
         <!-- Dino skull logo (also the Pirate Easter egg: tap 5 times) -->
-        <img class="site-logo" src="logo.png" width="185" height="160" alt="" draggable="false">
+        <img class="site-logo" src="logo.png?v=2" width="185" height="160" alt="" draggable="false">
         <span class="title-text">Dino Calls</span>
     </h1>
     <p class="site-tagline"><span data-i18n="tagline">The Isle Soundboard</span><span class="dot">•</span><wbr><span>Evrima &amp; Legacy</span><span class="dot">•</span><wbr><span data-i18n="taglineMods">Legacy Mods</span></p>
@@ -1215,7 +1218,7 @@
     let legacyManifest = null, legacyLoading = null;
     function loadLegacy() {
         if (!legacyLoading) {
-            legacyLoading = fetch('audio/legacy/manifest.json')
+            legacyLoading = fetch('audio/legacy/manifest.json?v=2')
                 .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
                 .then(manifest => { legacyManifest = manifest; buildLegacyCards(manifest); return manifest; })
                 .catch(err => {
@@ -1507,6 +1510,9 @@
     applyLanguage();
     applyQuizConfig();
     if (savedSettings.game === 'legacy') switchGame('legacy');
+    const showPage = () => document.documentElement.classList.remove('starting');
+    // the Legacy list and the title font too, so nothing changes in view
+    Promise.all([legacyLoading, document.fonts.load('1em "Lilita One"')]).then(showPage, showPage);
 </script>
 </body>
 </html>

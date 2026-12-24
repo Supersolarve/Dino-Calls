@@ -1221,7 +1221,7 @@
         Utahraptor: ["Utah", "Utahraptor", "carn"], Velociraptor: ["Velo", "Velociraptor", "ai"]
     };
     // [manifest stage, label key]
-    const legacyStages = [["Juvenile", "juvenile"], ["Subadult", "subadult"], ["Adult", "adult"]];
+    const legacyStages = [["Hatchling", "hatchling"], ["Juvenile", "juvenile"], ["Subadult", "subadult"], ["Adult", "adult"]];
     // [file type, label key, in-game key]
     const legacyCallTypes = [["Broadcast", "callBroadcast", "1"], ["Attract", "callFriendly", "2"], ["Threaten", "callThreaten", "3"], ["Danger", "callDanger", "4"], ["Generic", "callGeneric", "F"]];
 
@@ -1344,7 +1344,7 @@
             buildPool(groupOn, stageOn) {
                 const pool = [];
                 const diets = ['herb', 'carn', 'ai'].filter((d, i) => groupOn[i]);
-                const stageKeys = ['Juvenile', 'Subadult', 'Adult'].filter((s, i) => stageOn[i]);
+                const stageKeys = [['Hatchling', 'Juvenile'], ['Subadult'], ['Adult']].filter((s, i) => stageOn[i]).flat(); // hatchlings count as juveniles
                 Object.keys(legacyManifest || {}).forEach(folder => {
                     const [name, , diet] = legacySpecies[folder] || [folder, '', 'carn'];
                     if (!diets.includes(diet)) return;

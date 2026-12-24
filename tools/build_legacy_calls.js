@@ -7,6 +7,9 @@
 // For each species it reads the SoundCues, keeps the five player calls (Broadcast, Attract, Threaten,
 // Danger, Generic) per growth stage, drops the "distant" versions, mixes layered calls (Core + Breaths + ...)
 // the way the cue plays them, and writes audio/legacy/<Species> <Stage> <Type> <n>.mp3 plus manifest.json.
+//
+// It empties audio/legacy first. The Quetz Hatchling and Juvenile calls are not in the game files: put them and their
+// manifest entries back after a run.
 
 const fs = require('fs');
 const os = require('os');

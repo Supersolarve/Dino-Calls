@@ -290,6 +290,20 @@
    "Danger": 1,
    "Generic": 4,
    "Threaten": 1
+  },
+  "Hatchling": {
+   "Attract": 3,
+   "Broadcast": 2,
+   "Danger": 1,
+   "Generic": 4,
+   "Threaten": 1
+  },
+  "Juvenile": {
+   "Attract": 3,
+   "Broadcast": 2,
+   "Danger": 1,
+   "Generic": 4,
+   "Threaten": 1
   }
  },
  "Rex": {

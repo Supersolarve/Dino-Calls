@@ -704,6 +704,15 @@
 <!-- Legacy mods: files served from this site's mods/ folder (listed in MOD_FILES below) -->
 <div id="mods-view" class="view-section">
     <div class="mods-container">
+        <div class="quiz-container">
+            <h2 data-i18n="fsTitle">Can't Find Our Servers?</h2>
+            <p data-i18n="fsText">The Legacy servers are up! It's the game's server browser that is broken. Two mods fix it:</p>
+            <ol>
+                <li><span data-i18n="fsStep1">Get PrimalBrowser from the #how-to-find-server channel on our Discord. It cleans up the server list, and the channel has more help.</span> <a class="mods-link" href="https://discord.gg/Noobz" target="_blank" data-i18n="discordJoin">Join discord.gg/Noobz</a></li>
+                <li data-i18n="fsStep2">Get Quick Join, further down on this page. It finishes the fix and shows which servers your friends are on.</li>
+                <li data-i18n="fsStep3">Restart the game. All the servers should show up right away.</li>
+            </ol>
+        </div>
         <!-- A program of its own, downloaded from its GitHub page: the link always gets the newest release -->
         <div class="quiz-container">
             <div class="mods-head">
@@ -764,11 +773,11 @@
 </div>
 
 <!-- Bump ?v= whenever lang.js changes so browsers and Cloudflare fetch the new copy -->
-<script src="lang.js?v=13"></script>
+<script src="lang.js?v=14"></script>
 <script>
     const dinos = {
         herbs: ["Diablo", "Dryo", "Hypsi", "Kentro", "Maia", "Pachy", "Stego", "Tenno", "Trike"],
-        carns: ["Allo", "Carno", "Cerato", "Deino", "Dilo", "Herrera", "Omni", "Ptera", { 
+        carns: ["Allo", "Austro", "Bary", "Carno", "Cerato", "Deino", "Dilo", "Herrera", "Omni", "Ptera", { 
             name: "Rex", 
             specialCalls: { 
                 "75": [
@@ -777,14 +786,14 @@
                 ] 
             } 
         }, "Troodon"],
-        omnis: ["Beipi", "Galli"]
+        omnis: ["Beipi", "Galli", "Ovi"]
     };
     const fullNames = {
         Diablo: "Diabloceratops", Dryo: "Dryosaurus", Hypsi: "Hypsilophodon", Kentro: "Kentrosaurus", Maia: "Maiasaura",
         Pachy: "Pachycephalosaurus", Stego: "Stegosaurus", Tenno: "Tenontosaurus", Trike: "Triceratops",
-        Allo: "Allosaurus", Carno: "Carnotaurus", Cerato: "Ceratosaurus", Deino: "Deinosuchus", Dilo: "Dilophosaurus",
+        Allo: "Allosaurus", Austro: "Austroraptor", Bary: "Baryonyx", Carno: "Carnotaurus", Cerato: "Ceratosaurus", Deino: "Deinosuchus", Dilo: "Dilophosaurus",
         Herrera: "Herrerasaurus", Omni: "Omniraptor", Ptera: "Pteranodon", Rex: "Tyrannosaurus",
-        Beipi: "Beipiaosaurus", Galli: "Gallimimus"
+        Beipi: "Beipiaosaurus", Galli: "Gallimimus", Ovi: "Oviraptor"
     };
     const stages = [ { key: "juvie25", num: "25" }, { key: "sub50", num: "50" }, { key: "adult75", num: "75" } ];
     const calls = ["1", "2", "3", "4", "F"];
@@ -1067,7 +1076,8 @@
     function play(fileName, btn) {
         activeAudio.pause();
         activeAudio.currentTime = 0;
-        activeAudio.src = 'audio/' + fileName.split('/').map(encodeURIComponent).join('/') + '.mp3';
+        // Bump ?v= whenever sound files change under the same names, so nobody hears an old cached copy
+        activeAudio.src = 'audio/' + fileName.split('/').map(encodeURIComponent).join('/') + '.mp3?v=2';
         activeAudio.volume = currentVolume;
         setPlayingBtn(btn);
         DOM.stopBtn.disabled = false;
@@ -1219,7 +1229,7 @@
     let legacyManifest = null, legacyLoading = null;
     function loadLegacy() {
         if (!legacyLoading) {
-            legacyLoading = fetch('audio/legacy/manifest.json?v=2')
+            legacyLoading = fetch('audio/legacy/manifest.json?v=3')
                 .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
                 .then(manifest => { legacyManifest = manifest; buildLegacyCards(manifest); return manifest; })
                 .catch(err => {

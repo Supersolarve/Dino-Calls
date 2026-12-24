@@ -32,7 +32,7 @@ const TYPES = [
     ['Attract', /attract|friend/i],
     ['Threaten', /threat/i],
     ['Danger', /danger/i],
-    ['Generic', /calls?|generic|_gen_/i],
+    ['Generic', /calls?|generic|_gen_|roar/i],
 ];
 
 function strings(file) {
